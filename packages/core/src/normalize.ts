@@ -223,8 +223,8 @@ export const GLOBAL_UNIT_ALIASES: Readonly<Record<string, string>> = {
   'mL/min/1.73': 'mL/min/1.73m2',
   Angstrom: 'Ao',
   'Å': 'Ao',
-  ratio: '1',
-  '(ratio)': '1',
+  ratio: '{ratio}',
+  '(ratio)': '{ratio}',
   'specific gravity': '1',
   pH: '[pH]',
 };
@@ -266,7 +266,7 @@ export type UnitResolution =
   | { ok: true; ucum: string; factor: number; missing?: true }
   | { ok: false; reason: 'unit_mismatch' | 'not_quantity' };
 
-const UNITLESS = new Set(['1', '[pH]']);
+const UNITLESS = new Set(['{ratio}', '1', '[pH]']);
 
 /**
  * SPEC §6.2 rule 3: a match is valid only if the printed unit resolves to the
@@ -305,6 +305,7 @@ const UCUM_LABELS: Record<string, string> = {
   'm[iU]/L': 'mIU/L',
   '[iU]/mL': 'IU/mL',
   'mL/min/1.73m2': 'mL/min/1.73 m²',
+  '{ratio}': 'ratio',
   '1': '',
   '[pH]': 'pH',
   Ao: 'Å',

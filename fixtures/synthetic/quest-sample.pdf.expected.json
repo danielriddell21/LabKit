@@ -106,7 +106,7 @@
           "issues": [],
           "loinc": "3097-3",
           "value": 12,
-          "ucum": "1",
+          "ucum": "{ratio}",
           "low": 6,
           "high": 22,
           "confidence": "high"

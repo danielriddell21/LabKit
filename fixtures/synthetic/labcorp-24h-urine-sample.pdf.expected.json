@@ -27,7 +27,7 @@
           "issues": [],
           "loinc": "34736-9",
           "value": 7.4,
-          "ucum": "1",
+          "ucum": "{ratio}",
           "low": 6,
           "high": 10,
           "confidence": "high"

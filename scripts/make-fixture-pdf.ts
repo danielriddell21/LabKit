@@ -69,7 +69,7 @@ const questSections: Section[] = [
     rows: [
       { name: 'GLUCOSE', val: '88', range: '65-99', unit: 'mg/dL', prev: '101', prevDate: '10/23/2024', expect: { loinc: '2345-7', value: 88, ucum: 'mg/dL', low: 65, high: 99, confidence: 'high' } },
       { name: 'UREA NITROGEN (BUN)', val: '14', range: '7-25', unit: 'mg/dL', expect: { loinc: '3094-0', value: 14, ucum: 'mg/dL', low: 7, high: 25, confidence: 'high' } },
-      { name: 'BUN/CREATININE RATIO', val: '12', range: '6-22', unit: '(calc)', expect: { loinc: '3097-3', value: 12, ucum: '1', low: 6, high: 22, confidence: 'high' } },
+      { name: 'BUN/CREATININE RATIO', val: '12', range: '6-22', unit: '(calc)', expect: { loinc: '3097-3', value: 12, ucum: '{ratio}', low: 6, high: 22, confidence: 'high' } },
       { name: 'FIBRINOGEN ACTIVITY, CLAUSS', val: '310', range: '175-425', unit: 'mg/dL', expect: 'unmatched' },
       { name: 'SODIUM', val: '14', flag: 'L', range: '135-146', unit: 'mmol/L', expect: { loinc: '2951-2', value: 14, ucum: 'mmol/L', low: 135, high: 146, confidence: 'low', issues: ['implausible'] } },
       { name: 'EGFR', val: '98', range: '> OR = 60', unit: 'mL/min/1.73m2', expect: { loinc: '98979-8', value: 98, ucum: 'mL/min/1.73m2', low: 60, confidence: 'high' } },
@@ -346,7 +346,7 @@ const labcorp24hSections: Section[] = [
   {
     rows: [
       { name: 'Urine Volume (Preserved)', val: '1850', unit: 'mL/24 hr', range: '500-4000', expect: { loinc: '3167-4', value: 1850, ucum: 'mL', low: 500, high: 4000, confidence: 'high' } },
-      { name: 'Calcium Oxalate Saturation', val: '7.40', range: '6.00-10.00', expect: { loinc: '34736-9', value: 7.4, ucum: '1', low: 6, high: 10, confidence: 'high' } },
+      { name: 'Calcium Oxalate Saturation', val: '7.40', range: '6.00-10.00', expect: { loinc: '34736-9', value: 7.4, ucum: '{ratio}', low: 6, high: 10, confidence: 'high' } },
       { name: 'Calcium, Urine', val: '212', unit: 'mg/24 hr', range: '<250', expect: { loinc: '6874-2', value: 212, ucum: 'mg/d', high: 250, confidence: 'high' } },
       { name: 'Citrate, Urine', val: '380', flag: 'Low', unit: 'mg/24 hr', range: '>450', expect: { loinc: '6687-8', value: 380, ucum: 'mg/d', low: 450, confidence: 'high' } },
       { name: 'pH, 24 hr, Urine', val: '5.950', range: '5.800-6.200', expect: { loinc: '27378-9', value: 5.95, ucum: '[pH]', low: 5.8, high: 6.2, confidence: 'high' } },
@@ -731,10 +731,10 @@ console.log('Wrote synthetic fixtures to fixtures/synthetic/');
               r('5821-4', 'None seen'),
               r('6690-2', 5.8, { ucum: '10*3/uL', low: 3.8, high: 10.8 }),
               r('98979-8', 98, { ucum: 'mL/min/1.73m2', low: 60 }),
-              r('90909-3', 10.2, { ucum: '1', low: 3.7, high: 40.7 }),
+              r('90909-3', 10.2, { ucum: '{ratio}', low: 3.7, high: 40.7 }),
               r('90916-8', 11.8, { ucum: '%', low: 8.6, high: 15.6 }),
               r('54434-6', 1200, { ucum: 'nmol/L', high: 1138 }),
-              r('9830-1', 3.1, { ucum: '1', high: 5 }),
+              r('9830-1', 3.1, { ucum: '{ratio}', high: 5 }),
               r('1754-1', 0.2, { comparator: '<', ucum: 'mg/dL', confidence: 'high', issues: ['no_range'] }),
               r('2143-6', 12.3, { ucum: 'ug/dL', confidence: 'high', issues: ['no_range'] }),
               r('8099-4', 1, { comparator: '<', ucum: '[iU]/mL', high: 9 }),

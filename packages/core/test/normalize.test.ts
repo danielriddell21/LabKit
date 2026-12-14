@@ -174,7 +174,7 @@ describe('units (SPEC §6.3)', () => {
 
   it('flags a missing unit unless the canonical unit is unitless', () => {
     expect(resolveUnit(undefined, entry('2093-3'))).toEqual({ ok: true, ucum: 'mg/dL', factor: 1, missing: true });
-    expect(resolveUnit('', entry('9830-1'))).toEqual({ ok: true, ucum: '1', factor: 1 });
+    expect(resolveUnit('', entry('9830-1'))).toEqual({ ok: true, ucum: '{ratio}', factor: 1 });
   });
 
   it('qualitative entries have no unit', () => {

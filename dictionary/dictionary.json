@@ -1237,7 +1237,7 @@
       "text": "Albumin / Globulin Ratio",
       "category": "kidney_liver_electrolytes",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0.1,
         "max": 5
@@ -1821,7 +1821,7 @@
       "text": "AA/EPA ratio",
       "category": "lipids",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0,
         "max": 500
@@ -2311,7 +2311,7 @@
       "text": "Omega-6/Omega-3 ratio",
       "category": "lipids",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0,
         "max": 100
@@ -2367,7 +2367,7 @@
       "text": "Total Cholesterol / HDL Ratio",
       "category": "lipids",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0,
         "max": 50
@@ -3694,7 +3694,7 @@
       "text": "24-hour urine calcium oxalate saturation",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0,
         "max": 50
@@ -3782,7 +3782,7 @@
       "text": "24-hour urine calcium phosphate saturation",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0,
         "max": 20
@@ -3820,7 +3820,7 @@
       "text": "24-hour urine uric acid saturation",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0,
         "max": 20
@@ -4282,7 +4282,7 @@
       "text": "BUN / Creatinine Ratio",
       "category": "kidney_liver_electrolytes",
       "valueType": "quantity",
-      "ucum": "1",
+      "ucum": "{ratio}",
       "plausible": {
         "min": 0.5,
         "max": 200

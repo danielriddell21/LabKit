@@ -8,7 +8,7 @@ Same cause as eGFR below: HealthKit converts `valueQuantity.code` through `ucum-
 
 - International units, to the keys in Apple's map (UCUM's `[iU]`): TSH `m[iU]/L`; FSH, LH `m[iU]/mL`; insulin `u[iU]/mL`; rheumatoid factor, thyroglobulin and TPO antibodies `[iU]/mL`.
 - 24-hour urine: `mg/(24.h)` → `mg/d` (7 entries), `mmol/(24.h)` → `mmol/d` (4), `g/(24.h)` → `g/d`, `mg/kg/(24.h)` → `mg/(kg.d)`, `mg/g{creat}` → `mg/g`.
-- Ratios: `{ratio}` → `1` (8 entries).
+- Ratios stay `{ratio}`: briefly switched to `1` on staging, which Health showed as a bare "1"; `{ratio}` shows as "ratio" with the same Health range.
 - Unchanged: 24-hour urine sulfate `meq/(24.h)` and LDL peak size `Ao` (no valid UCUM code HealthKit can convert).
 - Labels unchanged, so trends are unaffected; previously imported results keep the old unit until re-imported.
 

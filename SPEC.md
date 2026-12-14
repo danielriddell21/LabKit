@@ -184,7 +184,7 @@ type DictionaryEntry = {
 5. Every quantity entry must have `plausible` bounds before release (CI check).
 6. Seed: `reference/dictionary-seed.json` (119 entries, codes verified against LOINC, imported successfully into Health). It has Function Health aliases only; Quest and Labcorp aliases, unit aliases and plausibility bounds must be added from fixtures (M2).
 7. LOINC is used under the LOINC license (free; requires attribution). Add the attribution notice to the Terms page (moved from About, 2026-09-24).
-8. `ucum` is the code Apple Health can convert. HealthKit maps a card's `valueQuantity.code` to its own units through `HealthKit.framework/Resources/ucum-to-hkunit-mapping.plist`, falling back to parsing the code directly; a code it can't convert still imports, but shows as raw text and gets no Health range or summary classification. Where LOINC's example UCUM and Apple's map differ, use Apple's key: eGFR is `mL/min/1.73m2`, not LOINC's `mL/min/{1.73_m2}`; international units use UCUM's `[iU]` (`m[iU]/L`), not `[IU]`. Otherwise prefer a UCUM code HealthKit parses directly: timed urine uses `/d`, not `/(24.h)`; ratios use `1`, not `{ratio}`. Known gaps: `meq/(24.h)` (HealthKit only parses the non-UCUM `mEq/d`) and `Ao` (HealthKit has no ångström). *(Added 2026-12-14.)*
+8. `ucum` is the code Apple Health can convert. HealthKit maps a card's `valueQuantity.code` to its own units through `HealthKit.framework/Resources/ucum-to-hkunit-mapping.plist`, falling back to parsing the code directly; a code it can't convert still imports, but shows as raw text and gets no Health range or summary classification. Where LOINC's example UCUM and Apple's map differ, use Apple's key: eGFR is `mL/min/1.73m2`, not LOINC's `mL/min/{1.73_m2}`; international units use UCUM's `[iU]` (`m[iU]/L`), not `[IU]`. Otherwise prefer a UCUM code HealthKit parses directly: timed urine uses `/d`, not `/(24.h)`. Ratios keep `{ratio}`: Health shows it as "ratio" and needs no conversion (`1` displays as a bare "1"). Known gaps: `meq/(24.h)` (HealthKit only parses the non-UCUM `mEq/d`) and `Ao` (HealthKit has no ångström). *(Added 2026-12-14.)*
 
 ### 6.3 Global unit alias table (printed → UCUM)
 
@@ -202,7 +202,7 @@ type DictionaryEntry = {
 | Million/uL, M/uL, x10E6/uL | 10*6/uL | cells/uL | /uL |
 | fL | fL | pg | pg |
 | mL/min/1.73m2 | mL/min/1.73m2 (see §6.2 rule 8) | Angstrom, Å | Ao |
-| (ratio, unitless) | 1 | specific gravity | 1 |
+| (ratio, unitless) | {ratio} | specific gravity | 1 |
 | pH | [pH] | /HPF | (qualitative in v1) |
 
 Strip trailing annotations such as `(calc)` before lookup.
