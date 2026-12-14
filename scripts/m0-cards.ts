@@ -11,6 +11,8 @@
 // deliberately repeat LOINC codes (which the Worker would reject) because the
 // dictionary only has 119 unique codes; they exist only to measure Apple Health's
 // limits (~25k-character redirect URLs, 300/400 observations).
+//
+// `pnpm m0-cards --only 07` signs only the cards whose name starts with "07".
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import {
@@ -68,7 +70,7 @@ function sample(e: DictionaryEntry, seed: number): ObservationInput {
   if (e.valueType === 'qualitative') return { ...base, kind: 'qualitative', value: e.answers?.[0] ?? 'Clear' };
   const { min, max } = e.plausible!;
   const value = Number((min + ((max - min) * (((seed * 37) % 100) + 1)) / 1000).toPrecision(3));
-  return { ...base, kind: 'quantity', value, unit: e.ucum!, low: min, high: Number((min + (max - min) / 5).toPrecision(3)) };
+  return { ...base, kind: 'quantity', value, unit: e.ucum!, ...(e.ucumDisplay ? { unitDisplay: e.ucumDisplay } : {}), low: min, high: Number((min + (max - min) / 5).toPrecision(3)) };
 }
 
 const JORDAN: PatientInput = { family: 'Doe', given: ['Jordan'], birthDate: '1985-01-15', gender: 'male' };
@@ -121,6 +123,36 @@ const specs: Spec[] = [
   },
 ];
 
+// Kidney Labs (iOS 27.3): the nine results Health's metabolic panel asks for, with
+// synthetic in-range values, collected recently enough to count (Health wants the
+// last 12 months). Checks that eGFR now shows "mL/min/1.73 m²" and that Kidney Labs
+// classifies instead of "Unable to Classify". Remove the card in Health afterwards.
+const cmp = (loinc: string, value: number, low?: number, high?: number): ObservationInput => {
+  const e = dictionary.byLoinc.get(loinc)!;
+  return {
+    loinc: e.loinc, display: e.display, text: e.text, kind: 'quantity', value, unit: e.ucum!,
+    ...(e.ucumDisplay ? { unitDisplay: e.ucumDisplay } : {}),
+    ...(low !== undefined ? { low } : {}), ...(high !== undefined ? { high } : {}),
+  };
+};
+specs.push({
+  name: '07-kidney-egfr',
+  purpose: 'Kidney Labs: CMP with eGFR unit "mL/min/1.73 m²" (code mL/min/{1.73_m2}). Check eGFR\'s unit text and that Kidney Labs and Liver Labs classify. Delete the card afterwards (synthetic values).',
+  patient: JORDAN,
+  effective: '2026-12-01T15:00:00Z',
+  results: [
+    cmp('2951-2', 140, 135, 146),
+    cmp('2823-3', 4.2, 3.5, 5.3),
+    cmp('3094-0', 15, 7, 25),
+    cmp('2160-0', 0.95, 0.6, 1.26),
+    cmp('98979-8', 101, 60),
+    cmp('1920-8', 22, 10, 40),
+    cmp('1742-6', 20, 9, 46),
+    cmp('1975-2', 0.6, 0.2, 1.2),
+    cmp('6768-6', 70, 36, 130),
+  ],
+});
+
 // PROBES: repeat codes to reach sizes no real card can have today.
 const repeat = (n: number) => Array.from({ length: n }, (_, i) => sample(signable[i % signable.length]!, i));
 specs.push(
@@ -129,9 +161,17 @@ specs.push(
   { name: 'probe-400-obs', purpose: 'PROBE (duplicate codes): 400 observations.', patient: JORDAN, effective: '2024-01-04T12:00:00Z', results: repeat(400), probe: true },
 );
 
+const onlyAt = process.argv.indexOf('--only');
+const only = onlyAt >= 0 ? process.argv[onlyAt + 1] : undefined;
+const selected = only ? specs.filter((s) => s.name.startsWith(only)) : specs;
+if (!selected.length) {
+  console.error(`No card name starts with "${only}".`);
+  process.exit(1);
+}
+
 mkdirSync(OUT, { recursive: true });
 const rows: string[] = [];
-for (const s of specs) {
+for (const s of selected) {
   const payload = buildPayload({ issuer: ISSUER, nbf: nbfFor(s.effective), patient: s.patient, effectiveDateTime: s.effective, results: s.results });
   if (!s.probe) {
     const v = validateCardPayload(payload, { dictionary, issuer: ISSUER });
@@ -149,4 +189,4 @@ writeFileSync(
   `${OUT}/links.html`,
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>labkit M0 cards</title><h1>labkit.health M0 (staging, synthetic)</h1><ol>${rows.join('')}</ol>`,
 );
-console.log(`\nWrote ${specs.length} cards and links.html to out/m0/. Record the results in SPEC §2.2 (see docs/M0-issuer-spike.md).`);
+console.log(`\nWrote ${selected.length} cards and links.html to out/m0/. Record the results in SPEC §2.2 (see docs/M0-issuer-spike.md).`);

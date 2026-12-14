@@ -35,12 +35,13 @@ export function buildObservation(r: ObservationInput, effective: string): JsonOb
     effectiveDateTime: effective,
   };
   if (r.kind === 'quantity') {
-    const q: JsonObject = { value: r.value, unit: r.unit, system: UCUM_SYSTEM, code: r.unit };
+    const shown = r.unitDisplay ?? r.unit;
+    const q: JsonObject = { value: r.value, unit: shown, system: UCUM_SYSTEM, code: r.unit };
     if (r.comparator) q.comparator = r.comparator;
     obs.valueQuantity = q;
     const rr: JsonObject = {};
-    if (r.low !== undefined && r.low !== null) rr.low = { value: r.low, unit: r.unit };
-    if (r.high !== undefined && r.high !== null) rr.high = { value: r.high, unit: r.unit };
+    if (r.low !== undefined && r.low !== null) rr.low = { value: r.low, unit: shown };
+    if (r.high !== undefined && r.high !== null) rr.high = { value: r.high, unit: shown };
     if (Object.keys(rr).length > 0) obs.referenceRange = [rr];
   } else if (r.kind === 'titer') {
     obs.valueCodeableConcept = { text: `1:${r.value}` };

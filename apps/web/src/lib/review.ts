@@ -147,6 +147,7 @@ export function toObservation(row: ParsedRow): ObservationInput {
   const v = row.value!;
   if (v.kind === 'quantity') {
     const o: ObservationInput = { ...base, kind: 'quantity', value: v.value, unit: v.ucum };
+    if (e.ucumDisplay) o.unitDisplay = e.ucumDisplay;
     if (v.comparator) o.comparator = v.comparator;
     if (row.range?.low !== undefined) o.low = row.range.low;
     if (row.range?.high !== undefined) o.high = row.range.high;

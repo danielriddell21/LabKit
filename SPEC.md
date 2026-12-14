@@ -165,7 +165,8 @@ type DictionaryEntry = {
   category: 'lipids'|'cbc'|'metabolic'|'kidney_liver_electrolytes'|'thyroid'|'hormones'
           |'inflammation_autoimmune'|'nutrients_minerals'|'toxins'|'urinalysis'|'blood_type'|'other';
   valueType: 'quantity'|'qualitative'|'titer';
-  ucum: string|null;             // canonical unit written to the card (quantity only)
+  ucum: string|null;             // canonical UCUM unit written to valueQuantity.code (quantity only)
+  ucumDisplay?: string;          // readable unit for valueQuantity.unit and referenceRange units, only when `ucum` is not readable as-is (e.g. eGFR: `mL/min/{1.73_m2}` → `mL/min/1.73 m²`, as Health itself labels eGFR); defaults to `ucum`
   unitAliases?: Record<string,string>;           // printed unit → UCUM, entry-specific overrides
   unitConversions?: {from:string; factor:number}[]; // exact scalings only, e.g. /uL → 10*3/uL ×0.001
   answers?: string[];            // allowed qualitative values (normalized casing)
@@ -242,7 +243,7 @@ Errors: `{ "error": { "code": string, "message": string, "cardIndex"?: number, "
 3. `entry[0]` is a Patient with only `name` (family + given), `birthDate`, optional `gender`; `fullUrl` `resource:0`. All other entries are Observations with `fullUrl` `resource:N` in order.
 4. No `id`, `meta`, `text` (narrative), or extension elements anywhere. Strict schemas: unknown keys are rejected.
 5. Every Observation: `status: "final"`, laboratory category exactly as in §8, `subject.reference: "resource:0"`, a single LOINC coding whose `code` exists in the dictionary and is not `excludeFromSigning`, and whose `display` and `code.text` equal the dictionary entry exactly.
-6. Value type matches the entry: quantity → `valueQuantity` with finite `value`, `unit === code === entry.ucum`, `system` UCUM, optional `comparator` in `< <= > >=`; qualitative → `valueCodeableConcept` whose `text` is in `answers` when `answers` exists; titer → `valueCodeableConcept.text` matching `^1:\d+$`.
+6. Value type matches the entry: quantity → `valueQuantity` with finite `value`, `code === entry.ucum`, `unit === (entry.ucumDisplay ?? entry.ucum)`, `system` UCUM, optional `comparator` in `< <= > >=`; qualitative → `valueCodeableConcept` whose `text` is in `answers` when `answers` exists; titer → `valueCodeableConcept.text` matching `^1:\d+$`.
 7. `referenceRange` (optional): at most one element; `low`/`high` have finite values and the same unit.
 8. All Observations in a card share one `effectiveDateTime`, ISO 8601 UTC, not in the future, not before 1990-01-01.
 9. The Worker sets `nbf` itself to `floor(effectiveDateTime / 1000)`; it ignores the client value.

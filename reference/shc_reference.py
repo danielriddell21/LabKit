@@ -32,22 +32,25 @@ def jwk_thumbprint_kid(jwk: dict) -> str:
 
 
 def observation(r: dict, effective: str) -> dict:
-    """r: {loinc, display, text, kind: quantity|qualitative|titer, value, unit?, comparator?, low?, high?}"""
+    """r: {loinc, display, text, kind: quantity|qualitative|titer, value, unit?, unit_display?, comparator?, low?, high?}
+
+    unit is the UCUM code; unit_display (default: unit) is the shown unit."""
     obs = {
         "resourceType": "Observation", "status": "final", "category": [CATEGORY],
         "code": {"coding": [{"system": LOINC, "code": r["loinc"], "display": r["display"]}], "text": r["text"]},
         "subject": {"reference": "resource:0"}, "effectiveDateTime": effective,
     }
     if r["kind"] == "quantity":
-        q = {"value": r["value"], "unit": r["unit"], "system": UCUM, "code": r["unit"]}
+        shown = r.get("unit_display") or r["unit"]
+        q = {"value": r["value"], "unit": shown, "system": UCUM, "code": r["unit"]}
         if r.get("comparator"):
             q["comparator"] = r["comparator"]
         obs["valueQuantity"] = q
         rr = {}
         if r.get("low") is not None:
-            rr["low"] = {"value": r["low"], "unit": r["unit"]}
+            rr["low"] = {"value": r["low"], "unit": shown}
         if r.get("high") is not None:
-            rr["high"] = {"value": r["high"], "unit": r["unit"]}
+            rr["high"] = {"value": r["high"], "unit": shown}
         if rr:
             obs["referenceRange"] = [rr]
     elif r["kind"] == "titer":

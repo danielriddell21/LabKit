@@ -279,7 +279,9 @@ export function validateCardPayload(input: unknown, ctx: ValidationContext): Car
     if (entry.valueType === 'quantity') {
       const q = o.valueQuantity;
       if (!q) return fail(`${base}.valueQuantity`, 'this test requires valueQuantity');
-      if (q.unit !== entry.ucum || q.code !== entry.ucum) return fail(`${base}.valueQuantity.code`, `unit must be ${String(entry.ucum)}`);
+      const shown = entry.ucumDisplay ?? entry.ucum;
+      if (q.code !== entry.ucum) return fail(`${base}.valueQuantity.code`, `code must be ${String(entry.ucum)}`);
+      if (q.unit !== shown) return fail(`${base}.valueQuantity.unit`, `unit must be ${String(shown)}`);
       // rule 7
       const rr = o.referenceRange?.[0];
       if (rr) {
@@ -289,7 +291,8 @@ export function validateCardPayload(input: unknown, ctx: ValidationContext): Car
           if (v && v.unit !== q.unit) return fail(`${base}.referenceRange[0].${side}.unit`, 'must match the value unit');
         }
       }
-      const r: ObservationInput = { ...common, kind: 'quantity', value: q.value, unit: q.unit };
+      const r: ObservationInput = { ...common, kind: 'quantity', value: q.value, unit: q.code };
+      if (entry.ucumDisplay) r.unitDisplay = entry.ucumDisplay;
       if (q.comparator) r.comparator = q.comparator as Comparator;
       if (rr?.low) r.low = rr.low.value;
       if (rr?.high) r.high = rr.high.value;
