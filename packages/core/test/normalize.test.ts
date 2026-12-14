@@ -116,7 +116,7 @@ describe('units (SPEC §6.3)', () => {
     ['M/uL', '10*6/uL'],
     ['x10E6/uL', '10*6/uL'],
     ['cells/uL', '/uL'],
-    ['mL/min/1.73m2', 'mL/min/{1.73_m2}'],
+    ['mL/min/1.73m2', 'mL/min/1.73m2'],
     ['Angstrom', 'Ao'],
     ['Å', 'Ao'],
     ['mg/dL (calc)', 'mg/dL'],
@@ -134,9 +134,9 @@ describe('units (SPEC §6.3)', () => {
     ['Thous/mcL', '10*3/uL'],
     ['x10^6/uL', '10*6/uL'],
     ['Mill/uL', '10*6/uL'],
-    ['mL/min/1.73 m2', 'mL/min/{1.73_m2}'],
-    ['mL/min/1.73m²', 'mL/min/{1.73_m2}'],
-    ['mL/min/1.73', 'mL/min/{1.73_m2}'],
+    ['mL/min/1.73 m2', 'mL/min/1.73m2'],
+    ['mL/min/1.73m²', 'mL/min/1.73m2'],
+    ['mL/min/1.73', 'mL/min/1.73m2'],
   ])('%s → %s', (printed, ucum) => {
     expect(printedToUcum(printed)).toBe(ucum);
   });

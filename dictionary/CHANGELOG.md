@@ -2,10 +2,9 @@
 
 Record every change to `dictionary.json` here. `loinc`, `display` and `text` of an entry in `FROZEN.json` must never change.
 
-## 2026-12-14: readable eGFR unit
+## 2026-12-14: eGFR unit Apple Health can read
 
-- New optional `ucumDisplay` field: the unit written to `valueQuantity.unit` and the reference range when the UCUM code isn't readable as-is. `valueQuantity.code` still carries `ucum`.
-- 98979-8 eGFR: `ucumDisplay` `mL/min/1.73 m²`, the label Health itself uses for eGFR. Before, the shown unit was the UCUM code `mL/min/{1.73_m2}`, which Health (iOS 27.3) displayed as "mL/min/1.73_m2", and its Kidney Labs summary reported "Unable to Classify". The code is LOINC's example unit and the one HL7 FHIR examples use; the shown unit matches Health's own eGFR label. Labels (`loinc`, `display`, `text`) are unchanged, so trends are unaffected. Unconfirmed on device until card `07-kidney-egfr` (`pnpm m0-cards --only 07`) has been imported.
+- 98979-8 eGFR: `ucum` changed from LOINC's `mL/min/{1.73_m2}` to `mL/min/1.73m2`, the only eGFR key in HealthKit's `ucum-to-hkunit-mapping.plist` (mapped to HealthKit's `mL/min/1.73m^2`). HealthKit can't parse the braced form, so iOS 27.3 Health showed eGFR as "mL/min/1.73_m2" with no Health range, and Kidney Labs reported "Unable to Classify". Labels (`loinc`, `display`, `text`) are unchanged, so trends are unaffected. Previously imported eGFR results keep the old unit until re-imported.
 
 ## 2026-10-19: common direct-to-consumer markers, portal spellings
 

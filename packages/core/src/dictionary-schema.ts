@@ -10,7 +10,6 @@ export const dictionaryEntrySchema = z.strictObject({
   category: z.enum(CATEGORIES),
   valueType: z.enum(['quantity', 'qualitative', 'titer']),
   ucum: z.string().min(1).nullable(),
-  ucumDisplay: z.string().min(1).optional(),
   unitAliases: z.record(z.string(), z.string()).optional(),
   unitConversions: z
     .array(z.strictObject({ from: z.string().min(1), factor: z.number().positive(), note: z.string().optional() }))

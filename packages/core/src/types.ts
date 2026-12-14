@@ -29,12 +29,6 @@ export type DictionaryEntry = {
   valueType: ValueType;
   /** Canonical UCUM unit written to the card (quantity only). */
   ucum: string | null;
-  /**
-   * Human-readable unit for valueQuantity.unit and referenceRange units when the
-   * UCUM code is not readable as-is (e.g. annotations like {1.73_m2}). The UCUM
-   * `ucum` still goes in valueQuantity.code. Omit when it would equal `ucum`.
-   */
-  ucumDisplay?: string;
   unitAliases?: Record<string, string>;
   unitConversions?: { from: string; factor: number; note?: string }[];
   answers?: string[];
@@ -70,10 +64,7 @@ export type ObservationInput =
       text: string;
       kind: 'quantity';
       value: number;
-      /** UCUM code (valueQuantity.code). */
       unit: string;
-      /** Shown unit (valueQuantity.unit, referenceRange units); defaults to `unit`. */
-      unitDisplay?: string;
       comparator?: Comparator;
       low?: number;
       high?: number;

@@ -70,7 +70,7 @@ function card(results = [{ loinc: '2093-3', value: 180 }], opts: { effective?: s
     effectiveDateTime: opts.effective ?? EFFECTIVE,
     results: results.map((r) => {
       const e = byLoinc.get(r.loinc)!;
-      return { loinc: e.loinc, display: e.display, text: e.text, kind: 'quantity' as const, value: r.value, unit: e.ucum!, ...(e.ucumDisplay ? { unitDisplay: e.ucumDisplay } : {}) };
+      return { loinc: e.loinc, display: e.display, text: e.text, kind: 'quantity' as const, value: r.value, unit: e.ucum! };
     }),
   });
 }

@@ -1533,11 +1533,7 @@
       "text": "eGFR (creatinine)",
       "category": "kidney_liver_electrolytes",
       "valueType": "quantity",
-      "ucum": "mL/min/{1.73_m2}",
-      "ucumDisplay": "mL/min/1.73 m²",
-      "unitAliases": {
-        "mL/min/1.73m2": "mL/min/{1.73_m2}"
-      },
+      "ucum": "mL/min/1.73m2",
       "plausible": {
         "min": 0,
         "max": 250

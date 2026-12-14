@@ -33,15 +33,6 @@ describe('dictionary (SPEC §6, §15)', () => {
     }
   });
 
-  it('uses ucumDisplay only on quantity entries, and only when it differs from ucum', () => {
-    for (const e of dictionaryFile.entries) {
-      if (e.ucumDisplay === undefined) continue;
-      expect(e.valueType, e.loinc).toBe('quantity');
-      expect(e.ucumDisplay, e.loinc).not.toBe(e.ucum);
-      expect(e.ucumDisplay, e.loinc).not.toMatch(/[{}]/);
-    }
-  });
-
   it('only defines conversions from units the alias table knows', () => {
     for (const e of dictionaryFile.entries) {
       for (const c of e.unitConversions ?? []) {

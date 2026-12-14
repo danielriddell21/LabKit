@@ -107,7 +107,7 @@ describe('validateCardPayload (SPEC §7.2)', () => {
 
   // rule 6
   it('checks the value type against the entry', () => {
-    expect(errorOf(mutate((p) => (obs(p, 1).valueQuantity.unit = 'g/L')))?.path).toBe(`${E}[1].resource.valueQuantity.unit`);
+    expect(errorOf(mutate((p) => (obs(p, 1).valueQuantity.unit = 'g/L')))?.path).toBe(`${E}[1].resource.valueQuantity.code`);
     expect(errorOf(mutate((p) => (obs(p, 1).valueQuantity.code = 'g/L')))?.path).toBe(`${E}[1].resource.valueQuantity.code`);
     expect(errorOf(mutate((p) => (obs(p, 1).valueQuantity.system = 'http://loinc.org')))?.path).toBe(`${E}[1].resource.valueQuantity.system`);
     expect(errorOf(mutate((p) => (obs(p, 1).valueQuantity.value = '88')))?.path).toBe(`${E}[1].resource.valueQuantity.value`);
@@ -151,24 +151,16 @@ describe('validateCardPayload (SPEC §7.2)', () => {
     expect(at('1990-01-01T00:00:00Z').ok).toBe(true);
   });
 
-  it('writes the readable unit for entries with ucumDisplay, keeping the UCUM code (eGFR)', () => {
+  it('writes eGFR with the unit HealthKit maps (mL/min/1.73m2), not LOINC\'s annotated form', () => {
     const e = dictionary.byLoinc.get('98979-8')!;
     const egfr = { loinc: e.loinc, display: e.display, text: e.text, kind: 'quantity' as const, value: 78, low: 60 };
-    const good = buildPayload({
-      issuer: REF_ISSUER, nbf: 0, patient: REF_PATIENT, effectiveDateTime: REF_EFFECTIVE,
-      results: [{ ...egfr, unit: 'mL/min/{1.73_m2}', unitDisplay: 'mL/min/1.73 m²' }],
-    }) as Any;
-    expect(obs(good, 1).valueQuantity).toEqual({ value: 78, unit: 'mL/min/1.73 m²', system: 'http://unitsofmeasure.org', code: 'mL/min/{1.73_m2}' });
-    expect(obs(good, 1).referenceRange).toEqual([{ low: { value: 60, unit: 'mL/min/1.73 m²' } }]);
-    const r = validateCardPayload(good, ctx);
-    expect(r.ok).toBe(true);
-    if (r.ok) expect(JSON.stringify(r.payload.vc)).toBe(JSON.stringify(good.vc));
-    // The old shape (annotation in the shown unit) is no longer canonical.
-    const old = buildPayload({
-      issuer: REF_ISSUER, nbf: 0, patient: REF_PATIENT, effectiveDateTime: REF_EFFECTIVE,
-      results: [{ ...egfr, unit: 'mL/min/{1.73_m2}' }],
-    });
-    expect(errorOf(validateCardPayload(old, ctx))?.path).toBe(`${E}[1].resource.valueQuantity.unit`);
+    const card = (unit: string) =>
+      buildPayload({ issuer: REF_ISSUER, nbf: 0, patient: REF_PATIENT, effectiveDateTime: REF_EFFECTIVE, results: [{ ...egfr, unit }] });
+    const good = card('mL/min/1.73m2') as Any;
+    expect(obs(good, 1).valueQuantity).toEqual({ value: 78, unit: 'mL/min/1.73m2', system: 'http://unitsofmeasure.org', code: 'mL/min/1.73m2' });
+    expect(validateCardPayload(good, ctx).ok).toBe(true);
+    // HealthKit's ucum-to-hkunit-mapping.plist has no entry for the braced form and can't parse it.
+    expect(errorOf(validateCardPayload(card('mL/min/{1.73_m2}'), ctx))?.path).toBe(`${E}[1].resource.valueQuantity.code`);
   });
 
   // rule 10

@@ -22,7 +22,7 @@ function sample(e: DictionaryEntry): ObservationInput {
   if (e.valueType === 'qualitative') return { ...base, kind: 'qualitative', value: e.answers?.[0] ?? 'Clear' };
   const { min, max } = e.plausible!;
   const value = Number((min + (max - min) * 0.1).toPrecision(3));
-  return { ...base, kind: 'quantity', value, unit: e.ucum!, ...(e.ucumDisplay ? { unitDisplay: e.ucumDisplay } : {}), low: min, high: Number((min + (max - min) * 0.5).toPrecision(3)) };
+  return { ...base, kind: 'quantity', value, unit: e.ucum!, low: min, high: Number((min + (max - min) * 0.5).toPrecision(3)) };
 }
 
 /** The real Worker app with a throwaway staging key; signs payloads and runs the official validator on each card. */

@@ -165,8 +165,7 @@ type DictionaryEntry = {
   category: 'lipids'|'cbc'|'metabolic'|'kidney_liver_electrolytes'|'thyroid'|'hormones'
           |'inflammation_autoimmune'|'nutrients_minerals'|'toxins'|'urinalysis'|'blood_type'|'other';
   valueType: 'quantity'|'qualitative'|'titer';
-  ucum: string|null;             // canonical UCUM unit written to valueQuantity.code (quantity only)
-  ucumDisplay?: string;          // readable unit for valueQuantity.unit and referenceRange units, only when `ucum` is not readable as-is (e.g. eGFR: `mL/min/{1.73_m2}` → `mL/min/1.73 m²`, as Health itself labels eGFR); defaults to `ucum`
+  ucum: string|null;             // canonical unit written to the card (quantity only); see §6.2 rule 8
   unitAliases?: Record<string,string>;           // printed unit → UCUM, entry-specific overrides
   unitConversions?: {from:string; factor:number}[]; // exact scalings only, e.g. /uL → 10*3/uL ×0.001
   answers?: string[];            // allowed qualitative values (normalized casing)
@@ -185,6 +184,7 @@ type DictionaryEntry = {
 5. Every quantity entry must have `plausible` bounds before release (CI check).
 6. Seed: `reference/dictionary-seed.json` (119 entries, codes verified against LOINC, imported successfully into Health). It has Function Health aliases only; Quest and Labcorp aliases, unit aliases and plausibility bounds must be added from fixtures (M2).
 7. LOINC is used under the LOINC license (free; requires attribution). Add the attribution notice to the Terms page (moved from About, 2026-09-24).
+8. `ucum` is the code Apple Health can convert. HealthKit maps a card's `valueQuantity.code` to its own units through `HealthKit.framework/Resources/ucum-to-hkunit-mapping.plist`, falling back to parsing the code directly; a code it can't convert still imports, but shows as raw text and gets no Health range or summary classification. Where LOINC's example UCUM and Apple's map differ, use Apple's key: eGFR is `mL/min/1.73m2`, not LOINC's `mL/min/{1.73_m2}`. *(Added 2026-12-14.)*
 
 ### 6.3 Global unit alias table (printed → UCUM)
 
@@ -201,7 +201,7 @@ type DictionaryEntry = {
 | % by wt | % | Thousand/uL, K/uL, x10E3/uL | 10*3/uL |
 | Million/uL, M/uL, x10E6/uL | 10*6/uL | cells/uL | /uL |
 | fL | fL | pg | pg |
-| mL/min/1.73m2 | mL/min/{1.73_m2} | Angstrom, Å | Ao |
+| mL/min/1.73m2 | mL/min/1.73m2 (see §6.2 rule 8) | Angstrom, Å | Ao |
 | (ratio, unitless) | {ratio} | specific gravity | 1 |
 | pH | [pH] | /HPF | (qualitative in v1) |
 
@@ -243,7 +243,7 @@ Errors: `{ "error": { "code": string, "message": string, "cardIndex"?: number, "
 3. `entry[0]` is a Patient with only `name` (family + given), `birthDate`, optional `gender`; `fullUrl` `resource:0`. All other entries are Observations with `fullUrl` `resource:N` in order.
 4. No `id`, `meta`, `text` (narrative), or extension elements anywhere. Strict schemas: unknown keys are rejected.
 5. Every Observation: `status: "final"`, laboratory category exactly as in §8, `subject.reference: "resource:0"`, a single LOINC coding whose `code` exists in the dictionary and is not `excludeFromSigning`, and whose `display` and `code.text` equal the dictionary entry exactly.
-6. Value type matches the entry: quantity → `valueQuantity` with finite `value`, `code === entry.ucum`, `unit === (entry.ucumDisplay ?? entry.ucum)`, `system` UCUM, optional `comparator` in `< <= > >=`; qualitative → `valueCodeableConcept` whose `text` is in `answers` when `answers` exists; titer → `valueCodeableConcept.text` matching `^1:\d+$`.
+6. Value type matches the entry: quantity → `valueQuantity` with finite `value`, `unit === code === entry.ucum`, `system` UCUM, optional `comparator` in `< <= > >=`; qualitative → `valueCodeableConcept` whose `text` is in `answers` when `answers` exists; titer → `valueCodeableConcept.text` matching `^1:\d+$`.
 7. `referenceRange` (optional): at most one element; `low`/`high` have finite values and the same unit.
 8. All Observations in a card share one `effectiveDateTime`, ISO 8601 UTC, not in the future, not before 1990-01-01.
 9. The Worker sets `nbf` itself to `floor(effectiveDateTime / 1000)`; it ignores the client value.

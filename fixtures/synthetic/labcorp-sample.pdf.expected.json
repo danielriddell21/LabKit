@@ -65,7 +65,7 @@
           "issues": [],
           "loinc": "98979-8",
           "value": 102,
-          "ucum": "mL/min/{1.73_m2}",
+          "ucum": "mL/min/1.73m2",
           "low": 59,
           "confidence": "high"
         },

@@ -70,7 +70,7 @@ function sample(e: DictionaryEntry, seed: number): ObservationInput {
   if (e.valueType === 'qualitative') return { ...base, kind: 'qualitative', value: e.answers?.[0] ?? 'Clear' };
   const { min, max } = e.plausible!;
   const value = Number((min + ((max - min) * (((seed * 37) % 100) + 1)) / 1000).toPrecision(3));
-  return { ...base, kind: 'quantity', value, unit: e.ucum!, ...(e.ucumDisplay ? { unitDisplay: e.ucumDisplay } : {}), low: min, high: Number((min + (max - min) / 5).toPrecision(3)) };
+  return { ...base, kind: 'quantity', value, unit: e.ucum!, low: min, high: Number((min + (max - min) / 5).toPrecision(3)) };
 }
 
 const JORDAN: PatientInput = { family: 'Doe', given: ['Jordan'], birthDate: '1985-01-15', gender: 'male' };
@@ -125,19 +125,18 @@ const specs: Spec[] = [
 
 // Kidney Labs (iOS 27.3): the nine results Health's metabolic panel asks for, with
 // synthetic in-range values, collected recently enough to count (Health wants the
-// last 12 months). Checks that eGFR now shows "mL/min/1.73 m²" and that Kidney Labs
+// last 12 months). Checks that eGFR's unit (mL/min/1.73m2) converts and that Kidney Labs
 // classifies instead of "Unable to Classify". Remove the card in Health afterwards.
 const cmp = (loinc: string, value: number, low?: number, high?: number): ObservationInput => {
   const e = dictionary.byLoinc.get(loinc)!;
   return {
     loinc: e.loinc, display: e.display, text: e.text, kind: 'quantity', value, unit: e.ucum!,
-    ...(e.ucumDisplay ? { unitDisplay: e.ucumDisplay } : {}),
     ...(low !== undefined ? { low } : {}), ...(high !== undefined ? { high } : {}),
   };
 };
 specs.push({
   name: '07-kidney-egfr',
-  purpose: 'Kidney Labs: CMP with eGFR unit "mL/min/1.73 m²" (code mL/min/{1.73_m2}). Check eGFR\'s unit text and that Kidney Labs and Liver Labs classify. Delete the card afterwards (synthetic values).',
+  purpose: 'Kidney Labs: CMP with eGFR unit mL/min/1.73m2 (HealthKit\'s mapped code). Check eGFR\'s unit text, Health range and that Kidney Labs and Liver Labs classify. Delete the card afterwards (synthetic values).',
   patient: JORDAN,
   effective: '2026-12-01T15:00:00Z',
   results: [
