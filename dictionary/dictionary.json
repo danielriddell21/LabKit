@@ -777,7 +777,7 @@
       "text": "Follicle Stimulating Hormone",
       "category": "hormones",
       "valueType": "quantity",
-      "ucum": "m[IU]/mL",
+      "ucum": "m[iU]/mL",
       "plausible": {
         "min": 0,
         "max": 300
@@ -807,7 +807,7 @@
       "text": "Luteinizing Hormone",
       "category": "hormones",
       "valueType": "quantity",
-      "ucum": "m[IU]/mL",
+      "ucum": "m[iU]/mL",
       "plausible": {
         "min": 0,
         "max": 300
@@ -1147,7 +1147,7 @@
       "text": "Rheumatoid Factor",
       "category": "inflammation_autoimmune",
       "valueType": "quantity",
-      "ucum": "[IU]/mL",
+      "ucum": "[iU]/mL",
       "plausible": {
         "min": 0,
         "max": 10000
@@ -1237,7 +1237,7 @@
       "text": "Albumin / Globulin Ratio",
       "category": "kidney_liver_electrolytes",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0.1,
         "max": 5
@@ -1821,7 +1821,7 @@
       "text": "AA/EPA ratio",
       "category": "lipids",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0,
         "max": 500
@@ -2311,7 +2311,7 @@
       "text": "Omega-6/Omega-3 ratio",
       "category": "lipids",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0,
         "max": 100
@@ -2367,7 +2367,7 @@
       "text": "Total Cholesterol / HDL Ratio",
       "category": "lipids",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0,
         "max": 50
@@ -2510,7 +2510,7 @@
       "text": "Insulin",
       "category": "metabolic",
       "valueType": "quantity",
-      "ucum": "u[IU]/mL",
+      "ucum": "u[iU]/mL",
       "plausible": {
         "min": 0,
         "max": 1000
@@ -2859,7 +2859,7 @@
       "text": "Thyroglobulin Antibodies",
       "category": "thyroid",
       "valueType": "quantity",
-      "ucum": "[IU]/mL",
+      "ucum": "[iU]/mL",
       "plausible": {
         "min": 0,
         "max": 10000
@@ -2889,7 +2889,7 @@
       "text": "Thyroid Peroxidase Antibodies",
       "category": "thyroid",
       "valueType": "quantity",
-      "ucum": "[IU]/mL",
+      "ucum": "[iU]/mL",
       "plausible": {
         "min": 0,
         "max": 10000
@@ -2919,9 +2919,9 @@
       "text": "Thyroid-Stimulating Hormone",
       "category": "thyroid",
       "valueType": "quantity",
-      "ucum": "m[IU]/L",
+      "ucum": "m[iU]/L",
       "unitAliases": {
-        "uIU/mL": "m[IU]/L"
+        "uIU/mL": "m[iU]/L"
       },
       "plausible": {
         "min": 0,
@@ -3694,7 +3694,7 @@
       "text": "24-hour urine calcium oxalate saturation",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0,
         "max": 50
@@ -3713,10 +3713,10 @@
       "text": "24-hour urine calcium",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -3736,10 +3736,10 @@
       "text": "24-hour urine oxalate",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -3759,10 +3759,10 @@
       "text": "24-hour urine citrate",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -3782,7 +3782,7 @@
       "text": "24-hour urine calcium phosphate saturation",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0,
         "max": 20
@@ -3820,7 +3820,7 @@
       "text": "24-hour urine uric acid saturation",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0,
         "max": 20
@@ -3839,10 +3839,10 @@
       "text": "24-hour urine uric acid",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -3862,10 +3862,10 @@
       "text": "24-hour urine sodium",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mmol/(24.h)",
+      "ucum": "mmol/d",
       "unitAliases": {
-        "mmol/24 hr": "mmol/(24.h)",
-        "mmol/24hr": "mmol/(24.h)"
+        "mmol/24 hr": "mmol/d",
+        "mmol/24hr": "mmol/d"
       },
       "plausible": {
         "min": 0,
@@ -3885,10 +3885,10 @@
       "text": "24-hour urine potassium",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mmol/(24.h)",
+      "ucum": "mmol/d",
       "unitAliases": {
-        "mmol/24 hr": "mmol/(24.h)",
-        "mmol/24hr": "mmol/(24.h)"
+        "mmol/24 hr": "mmol/d",
+        "mmol/24hr": "mmol/d"
       },
       "plausible": {
         "min": 0,
@@ -3908,10 +3908,10 @@
       "text": "24-hour urine magnesium",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -3931,10 +3931,10 @@
       "text": "24-hour urine phosphorus",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -3954,10 +3954,10 @@
       "text": "24-hour urine ammonium",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mmol/(24.h)",
+      "ucum": "mmol/d",
       "unitAliases": {
-        "mmol/24 hr": "mmol/(24.h)",
-        "mmol/24hr": "mmol/(24.h)"
+        "mmol/24 hr": "mmol/d",
+        "mmol/24hr": "mmol/d"
       },
       "plausible": {
         "min": 0,
@@ -3977,10 +3977,10 @@
       "text": "24-hour urine chloride",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mmol/(24.h)",
+      "ucum": "mmol/d",
       "unitAliases": {
-        "mmol/24 hr": "mmol/(24.h)",
-        "mmol/24hr": "mmol/(24.h)"
+        "mmol/24 hr": "mmol/d",
+        "mmol/24hr": "mmol/d"
       },
       "plausible": {
         "min": 0,
@@ -4023,10 +4023,10 @@
       "text": "24-hour urine urea nitrogen",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "g/(24.h)",
+      "ucum": "g/d",
       "unitAliases": {
-        "g/24 hr": "g/(24.h)",
-        "g/24hr": "g/(24.h)"
+        "g/24 hr": "g/d",
+        "g/24hr": "g/d"
       },
       "plausible": {
         "min": 0,
@@ -4046,10 +4046,10 @@
       "text": "24-hour urine creatinine",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/(24.h)",
+      "ucum": "mg/d",
       "unitAliases": {
-        "mg/24 hr": "mg/(24.h)",
-        "mg/24hr": "mg/(24.h)"
+        "mg/24 hr": "mg/d",
+        "mg/24hr": "mg/d"
       },
       "plausible": {
         "min": 0,
@@ -4069,10 +4069,10 @@
       "text": "24-hour urine creatinine per kg",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/kg/(24.h)",
+      "ucum": "mg/(kg.d)",
       "unitAliases": {
-        "mg/24 hr/kg": "mg/kg/(24.h)",
-        "mg/kg/24 hr": "mg/kg/(24.h)"
+        "mg/24 hr/kg": "mg/(kg.d)",
+        "mg/kg/24 hr": "mg/(kg.d)"
       },
       "plausible": {
         "min": 0,
@@ -4092,9 +4092,9 @@
       "text": "24-hour urine calcium/creatinine ratio",
       "category": "urinalysis",
       "valueType": "quantity",
-      "ucum": "mg/g{creat}",
+      "ucum": "mg/g",
       "unitAliases": {
-        "mg/g creat": "mg/g{creat}"
+        "mg/g creat": "mg/g"
       },
       "plausible": {
         "min": 0,
@@ -4282,7 +4282,7 @@
       "text": "BUN / Creatinine Ratio",
       "category": "kidney_liver_electrolytes",
       "valueType": "quantity",
-      "ucum": "{ratio}",
+      "ucum": "1",
       "plausible": {
         "min": 0.5,
         "max": 200

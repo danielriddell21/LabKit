@@ -97,7 +97,7 @@
           "issues": [],
           "loinc": "3016-3",
           "value": 1.62,
-          "ucum": "m[IU]/L",
+          "ucum": "m[iU]/L",
           "low": 0.4,
           "high": 4.5,
           "confidence": "high"

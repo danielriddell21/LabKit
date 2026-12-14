@@ -2,6 +2,16 @@
 
 Record every change to `dictionary.json` here. `loinc`, `display` and `text` of an entry in `FROZEN.json` must never change.
 
+## 2026-12-14: other units Apple Health can read
+
+Same cause as eGFR below: HealthKit converts `valueQuantity.code` through `ucum-to-hkunit-mapping.plist` or by parsing it, and these codes did neither, so Health showed raw unit text and no Health range. All replacements are still valid UCUM and change no values (24 h = 1 d). Checked against the mapping file and `HKUnit(from:)` on macOS 27.3.
+
+- International units, to the keys in Apple's map (UCUM's `[iU]`): TSH `m[iU]/L`; FSH, LH `m[iU]/mL`; insulin `u[iU]/mL`; rheumatoid factor, thyroglobulin and TPO antibodies `[iU]/mL`.
+- 24-hour urine: `mg/(24.h)` → `mg/d` (7 entries), `mmol/(24.h)` → `mmol/d` (4), `g/(24.h)` → `g/d`, `mg/kg/(24.h)` → `mg/(kg.d)`, `mg/g{creat}` → `mg/g`.
+- Ratios: `{ratio}` → `1` (8 entries).
+- Unchanged: 24-hour urine sulfate `meq/(24.h)` and LDL peak size `Ao` (no valid UCUM code HealthKit can convert).
+- Labels unchanged, so trends are unaffected; previously imported results keep the old unit until re-imported.
+
 ## 2026-12-14: eGFR unit Apple Health can read
 
 - 98979-8 eGFR: `ucum` changed from LOINC's `mL/min/{1.73_m2}` to `mL/min/1.73m2`, the only eGFR key in HealthKit's `ucum-to-hkunit-mapping.plist` (mapped to HealthKit's `mL/min/1.73m^2`). HealthKit can't parse the braced form, so iOS 27.3 Health showed eGFR as "mL/min/1.73_m2" with no Health range, and Kidney Labs reported "Unable to Classify". Labels (`loinc`, `display`, `text`) are unchanged, so trends are unaffected. Previously imported eGFR results keep the old unit until re-imported.

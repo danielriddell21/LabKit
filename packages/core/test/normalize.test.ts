@@ -103,11 +103,11 @@ describe('units (SPEC §6.3)', () => {
     ['umol/L', 'umol/L'],
     ['µmol/L', 'umol/L'],
     ['μmol/L', 'umol/L'],
-    ['IU/mL', '[IU]/mL'],
-    ['uIU/mL', 'u[IU]/mL'],
-    ['µIU/mL', 'u[IU]/mL'],
-    ['mIU/mL', 'm[IU]/mL'],
-    ['mIU/L', 'm[IU]/L'],
+    ['IU/mL', '[iU]/mL'],
+    ['uIU/mL', 'u[iU]/mL'],
+    ['µIU/mL', 'u[iU]/mL'],
+    ['mIU/mL', 'm[iU]/mL'],
+    ['mIU/L', 'm[iU]/L'],
     ['% by wt', '%'],
     ['Thousand/uL', '10*3/uL'],
     ['K/uL', '10*3/uL'],
@@ -123,7 +123,7 @@ describe('units (SPEC §6.3)', () => {
     ['MG/DL', 'mg/dL'],
     // Portal and consumer-report spellings.
     ['MCG/DL', 'ug/dL'],
-    ['mcIU/mL', 'u[IU]/mL'],
+    ['mcIU/mL', 'u[iU]/mL'],
     ['mcmol/L', 'umol/L'],
     ['x10^3/uL', '10*3/uL'],
     ['10^3/µL', '10*3/uL'],
@@ -174,7 +174,7 @@ describe('units (SPEC §6.3)', () => {
 
   it('flags a missing unit unless the canonical unit is unitless', () => {
     expect(resolveUnit(undefined, entry('2093-3'))).toEqual({ ok: true, ucum: 'mg/dL', factor: 1, missing: true });
-    expect(resolveUnit('', entry('9830-1'))).toEqual({ ok: true, ucum: '{ratio}', factor: 1 });
+    expect(resolveUnit('', entry('9830-1'))).toEqual({ ok: true, ucum: '1', factor: 1 });
   });
 
   it('qualitative entries have no unit', () => {

@@ -27,7 +27,7 @@
           "issues": [],
           "loinc": "34736-9",
           "value": 7.4,
-          "ucum": "{ratio}",
+          "ucum": "1",
           "low": 6,
           "high": 10,
           "confidence": "high"
@@ -36,7 +36,7 @@
           "issues": [],
           "loinc": "6874-2",
           "value": 212,
-          "ucum": "mg/(24.h)",
+          "ucum": "mg/d",
           "high": 250,
           "confidence": "high"
         },
@@ -44,7 +44,7 @@
           "issues": [],
           "loinc": "6687-8",
           "value": 380,
-          "ucum": "mg/(24.h)",
+          "ucum": "mg/d",
           "low": 450,
           "confidence": "high"
         },
@@ -61,7 +61,7 @@
           "issues": [],
           "loinc": "2956-1",
           "value": 162,
-          "ucum": "mmol/(24.h)",
+          "ucum": "mmol/d",
           "low": 50,
           "high": 150,
           "confidence": "high"
@@ -79,7 +79,7 @@
           "issues": [],
           "loinc": "35654-3",
           "value": 19.6,
-          "ucum": "mg/kg/(24.h)",
+          "ucum": "mg/(kg.d)",
           "low": 11.9,
           "high": 24.4,
           "confidence": "high"
@@ -88,7 +88,7 @@
           "issues": [],
           "loinc": "13717-4",
           "value": 118,
-          "ucum": "mg/g{creat}",
+          "ucum": "mg/g",
           "low": 34,
           "high": 196,
           "confidence": "high"

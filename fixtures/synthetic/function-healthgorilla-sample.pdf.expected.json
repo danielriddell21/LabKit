@@ -56,7 +56,7 @@
           "value": 10.2,
           "confidence": "high",
           "issues": [],
-          "ucum": "{ratio}",
+          "ucum": "1",
           "low": 3.7,
           "high": 40.7
         },
@@ -82,7 +82,7 @@
           "value": 3.1,
           "confidence": "high",
           "issues": [],
-          "ucum": "{ratio}",
+          "ucum": "1",
           "high": 5
         },
         {
@@ -110,7 +110,7 @@
           "confidence": "high",
           "issues": [],
           "comparator": "<",
-          "ucum": "[IU]/mL",
+          "ucum": "[iU]/mL",
           "high": 9
         },
         {
@@ -147,7 +147,7 @@
           "value": 5.2,
           "confidence": "high",
           "issues": [],
-          "ucum": "u[IU]/mL",
+          "ucum": "u[iU]/mL",
           "high": 18.4
         },
         {

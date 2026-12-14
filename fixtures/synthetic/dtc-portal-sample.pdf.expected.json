@@ -34,7 +34,7 @@
           "issues": [],
           "loinc": "20448-7",
           "value": 5.2,
-          "ucum": "u[IU]/mL",
+          "ucum": "u[iU]/mL",
           "low": 2.6,
           "high": 24.9,
           "confidence": "medium"

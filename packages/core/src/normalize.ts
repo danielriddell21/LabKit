@@ -196,10 +196,10 @@ export const GLOBAL_UNIT_ALIASES: Readonly<Record<string, string>> = {
   'g/dL': 'g/dL',
   'U/L': 'U/L',
   'IU/L': 'U/L',
-  'IU/mL': '[IU]/mL',
-  'uIU/mL': 'u[IU]/mL',
-  'mIU/mL': 'm[IU]/mL',
-  'mIU/L': 'm[IU]/L',
+  'IU/mL': '[iU]/mL',
+  'uIU/mL': 'u[iU]/mL',
+  'mIU/mL': 'm[iU]/mL',
+  'mIU/L': 'm[iU]/L',
   '%': '%',
   '% by wt': '%',
   'Thousand/uL': '10*3/uL',
@@ -223,8 +223,8 @@ export const GLOBAL_UNIT_ALIASES: Readonly<Record<string, string>> = {
   'mL/min/1.73': 'mL/min/1.73m2',
   Angstrom: 'Ao',
   'Å': 'Ao',
-  ratio: '{ratio}',
-  '(ratio)': '{ratio}',
+  ratio: '1',
+  '(ratio)': '1',
   'specific gravity': '1',
   pH: '[pH]',
 };
@@ -266,7 +266,7 @@ export type UnitResolution =
   | { ok: true; ucum: string; factor: number; missing?: true }
   | { ok: false; reason: 'unit_mismatch' | 'not_quantity' };
 
-const UNITLESS = new Set(['{ratio}', '1', '[pH]']);
+const UNITLESS = new Set(['1', '[pH]']);
 
 /**
  * SPEC §6.2 rule 3: a match is valid only if the printed unit resolves to the
@@ -300,12 +300,11 @@ const UCUM_LABELS: Record<string, string> = {
   '10*3/uL': '×10³/µL',
   '10*6/uL': '×10⁶/µL',
   '/uL': 'cells/µL',
-  'u[IU]/mL': 'µIU/mL',
-  'm[IU]/mL': 'mIU/mL',
-  'm[IU]/L': 'mIU/L',
-  '[IU]/mL': 'IU/mL',
+  'u[iU]/mL': 'µIU/mL',
+  'm[iU]/mL': 'mIU/mL',
+  'm[iU]/L': 'mIU/L',
+  '[iU]/mL': 'IU/mL',
   'mL/min/1.73m2': 'mL/min/1.73 m²',
-  '{ratio}': 'ratio',
   '1': '',
   '[pH]': 'pH',
   Ao: 'Å',
@@ -314,9 +313,9 @@ const UCUM_LABELS: Record<string, string> = {
 /** Human-readable label for a UCUM code (UI only; the card always carries UCUM). */
 export function ucumLabel(ucum: string): string {
   if (ucum in UCUM_LABELS) return UCUM_LABELS[ucum]!;
-  // Timed urine: "mg/(24.h)" → "mg/24 hr", "mg/g{creat}" → "mg/g creat".
+  // Timed urine: "mg/d" → "mg/24 hr", "mg/(kg.d)" → "mg/kg/24 hr".
   return ucum
     .replace(/^u(?=[a-zA-Z])/, 'µ')
-    .replace('/(24.h)', '/24 hr')
-    .replace('{creat}', ' creat');
+    .replace(/\/\(kg\.d\)$/, '/kg/24 hr')
+    .replace(/\/d$/, '/24 hr');
 }
