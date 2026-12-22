@@ -1012,8 +1012,8 @@
         }
       ],
       "unitAliases": {
-        "U/L": "m[IU]/mL",
-        "IU/L": "m[IU]/mL"
+        "U/L": "m[iU]/mL",
+        "IU/L": "m[iU]/mL"
       }
     },
     {
@@ -1058,8 +1058,8 @@
         }
       ],
       "unitAliases": {
-        "U/L": "m[IU]/mL",
-        "IU/L": "m[IU]/mL"
+        "U/L": "m[iU]/mL",
+        "IU/L": "m[iU]/mL"
       }
     },
     {
@@ -1096,11 +1096,11 @@
         }
       ],
       "unitAliases": {
-        "mIU/L": "m[IU]/L"
+        "mIU/L": "m[iU]/L"
       },
       "unitConversions": [
         {
-          "from": "m[IU]/L",
+          "from": "m[iU]/L",
           "factor": 0.0471698,
           "note": "prolactin (WHO 84/500): 21.2 mIU/L = 1 ng/mL",
           "vendors": [
@@ -1505,7 +1505,7 @@
         }
       ],
       "unitAliases": {
-        "kU/L": "[IU]/mL"
+        "kU/L": "[iU]/mL"
       }
     },
     {
@@ -1987,10 +1987,7 @@
       "text": "eGFR",
       "category": "kidney_liver_electrolytes",
       "valueType": "quantity",
-      "ucum": "mL/min/{1.73_m2}",
-      "unitAliases": {
-        "mL/min/1.73m2": "mL/min/{1.73_m2}"
-      },
+      "ucum": "mL/min/1.73m2",
       "plausible": {
         "min": 0,
         "max": 250
@@ -3696,7 +3693,7 @@
         }
       ],
       "unitAliases": {
-        "kU/L": "[IU]/mL"
+        "kU/L": "[iU]/mL"
       }
     },
     {
@@ -3745,7 +3742,7 @@
         }
       ],
       "unitAliases": {
-        "kU/L": "[IU]/mL"
+        "kU/L": "[iU]/mL"
       }
     },
     {
@@ -5934,9 +5931,9 @@
       "text": "Immunoglobulin E (IgE)",
       "category": "inflammation_autoimmune",
       "valueType": "quantity",
-      "ucum": "[IU]/mL",
+      "ucum": "[iU]/mL",
       "unitAliases": {
-        "kU/L": "[IU]/mL"
+        "kU/L": "[iU]/mL"
       },
       "plausible": {
         "min": 0,
@@ -6066,9 +6063,9 @@
       "text": "Antistreptolysin O (ASO)",
       "category": "inflammation_autoimmune",
       "valueType": "quantity",
-      "ucum": "[IU]/mL",
+      "ucum": "[iU]/mL",
       "unitAliases": {
-        "kU/L": "[IU]/mL"
+        "kU/L": "[iU]/mL"
       },
       "plausible": {
         "min": 0,

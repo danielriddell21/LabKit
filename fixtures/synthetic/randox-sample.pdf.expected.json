@@ -166,7 +166,7 @@
           ],
           "loinc": "69405-9",
           "value": 90,
-          "ucum": "mL/min/{1.73_m2}",
+          "ucum": "mL/min/1.73m2",
           "low": 90,
           "confidence": "low",
           "comparator": ">"
@@ -273,7 +273,7 @@
           "issues": [],
           "loinc": "3016-3",
           "value": 1.85,
-          "ucum": "m[IU]/L",
+          "ucum": "m[iU]/L",
           "low": 0.27,
           "high": 4.2,
           "confidence": "high"

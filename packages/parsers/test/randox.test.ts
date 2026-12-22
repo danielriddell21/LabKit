@@ -185,7 +185,7 @@ describe('Randox results table', () => {
     ]);
     const rows = rowsOf(r);
     expect(rows.map((x) => [x.entry?.loinc, x.value, x.range, x.issues, x.confidence])).toEqual([
-      ['69405-9', { kind: 'quantity', value: 90, ucum: 'mL/min/{1.73_m2}', comparator: '>' }, { low: 90 }, ['formula_not_printed'], 'low'],
+      ['69405-9', { kind: 'quantity', value: 90, ucum: 'mL/min/1.73m2', comparator: '>' }, { low: 90 }, ['formula_not_printed'], 'low'],
     ]);
     // Never the CKD-EPI 2021 code: a different equation would join the wrong trend.
     expect(rows.some((x) => x.entry?.loinc === '98979-8')).toBe(false);

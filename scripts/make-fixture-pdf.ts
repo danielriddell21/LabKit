@@ -878,7 +878,7 @@ console.log('Wrote synthetic fixtures to fixtures/synthetic/');
           val: '>90',
           unit: 'ml/min/1.73m²',
           bands: ['≥90 Optimal'],
-          expect: q('69405-9', 90, 'mL/min/{1.73_m2}', 1, { low: 90 }, { comparator: '>', confidence: 'low', issues: ['formula_not_printed'] }),
+          expect: q('69405-9', 90, 'mL/min/1.73m2', 1, { low: 90 }, { comparator: '>', confidence: 'low', issues: ['formula_not_printed'] }),
         },
         { name: 'Urea', val: '5.1', unit: 'mmol/l', bands: ['2.5 - 7.8 Optimal'], expect: q('22664-7', 5.1, 'mmol/L', 1, { low: 2.5, high: 7.8 }) },
         { name: 'Sodium', val: '140', unit: 'mmol/l', bands: ['133 - 146 Optimal'], expect: q('2951-2', 140, 'mmol/L', 1, { low: 133, high: 146 }) },
@@ -921,7 +921,7 @@ console.log('Wrote synthetic fixtures to fixtures/synthetic/');
       panel: 'Thyroid Health',
       rows: [
         { name: 'Free Thyroxine (FT4)', val: '15.2', unit: 'pmol/l', bands: ['12.0 - 22.0 Optimal'], expect: q('3024-7', 15.2, 'ng/dL', 0.0777001, { low: 12, high: 22 }) },
-        { name: ['Thyroid Stimulating Hormone', '(TSH)'], val: '1.85', unit: 'mIU/l', bands: ['0.27 - 4.20 Optimal'], expect: q('3016-3', 1.85, 'm[IU]/L', 1, { low: 0.27, high: 4.2 }) },
+        { name: ['Thyroid Stimulating Hormone', '(TSH)'], val: '1.85', unit: 'mIU/l', bands: ['0.27 - 4.20 Optimal'], expect: q('3016-3', 1.85, 'm[iU]/L', 1, { low: 0.27, high: 4.2 }) },
       ],
     },
     {

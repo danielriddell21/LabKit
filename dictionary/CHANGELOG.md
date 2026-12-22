@@ -2,6 +2,11 @@
 
 Record every change to `dictionary.json` here. `loinc`, `display` and `text` of an entry in `FROZEN.json` must never change.
 
+## 2026-12-22: Randox entries follow Apple Health units (fork, after rebase)
+
+- Randox unit aliases and the two Randox-only entries (19113-0 IgE, 5370-2 ASO) now use `[iU]` like the rest of the dictionary; prolactin's internal `m[IU]/L` step likewise. No values change.
+- 69405-9 eGFR: `ucum` `mL/min/{1.73_m2}` → `mL/min/1.73m2`, the same HealthKit key as 98979-8; its own unit alias is dropped because printed spellings now normalize globally. Labels unchanged.
+
 ## 2026-12-14: other units Apple Health can read
 
 Same cause as eGFR below: HealthKit converts `valueQuantity.code` through `ucum-to-hkunit-mapping.plist` or by parsing it, and these codes did neither, so Health showed raw unit text and no Health range. All replacements are still valid UCUM and change no values (24 h = 1 d). Checked against the mapping file and `HKUnit(from:)` on macOS 27.3.

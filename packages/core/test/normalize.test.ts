@@ -176,7 +176,7 @@ describe('units (SPEC §6.3)', () => {
     expect(resolveUnit('10⁹/L', entry('6690-2'))).toEqual({ ok: true, ucum: '10*3/uL', factor: 1 });
     expect(resolveUnit('10¹²/L', entry('789-8'))).toEqual({ ok: true, ucum: '10*6/uL', factor: 1 });
     expect(resolveUnit('ng/l', entry('2132-9'))).toEqual({ ok: true, ucum: 'pg/mL', factor: 1 });
-    expect(resolveUnit('kU/l', entry('11572-5'))).toEqual({ ok: true, ucum: '[IU]/mL', factor: 1 });
+    expect(resolveUnit('kU/l', entry('11572-5'))).toEqual({ ok: true, ucum: '[iU]/mL', factor: 1 });
   });
 
   it('reports unit mismatch where no exact conversion exists', () => {
