@@ -38,15 +38,18 @@ const run = (pages: Page[]) => extractReport(pages, { fileName: 'r.pdf', method:
 const rowsOf = (r: ReturnType<typeof run>) => r.draws.flatMap((d) => d.rows);
 
 describe('Randox detection', () => {
-  it('needs the logo, the results section and the website', () => {
+  it('needs the results section and the website', () => {
     expect(pickTemplate('RANDOX HEALTH\nResults for your Doctor\nrandoxhealth.com').id).toBe('randox');
     expect(pickTemplate('RANDOX HEALTH\nrandoxhealth.com').id).toBe('generic');
   });
 
   it('accepts the name in mixed case (real reports draw the logo as an image)', () => {
     expect(pickTemplate('Randox Health\nResults for your Doctor\nrandoxhealth.com').id).toBe('randox');
-    // The website alone doesn't count as the name.
-    expect(pickTemplate('Results for your Doctor\nrandoxhealth.com').id).toBe('generic');
+  });
+
+  it('accepts reports that print the name only in the website footer (2026 layout)', () => {
+    expect(pickTemplate('Results for your Doctor\nrandoxhealth.com').id).toBe('randox');
+    expect(pickTemplate('Results for your Doctor').id).toBe('generic');
   });
 });
 

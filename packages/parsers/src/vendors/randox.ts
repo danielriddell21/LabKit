@@ -56,8 +56,9 @@ const SKIP: RegExp[] = [...COMMON_SKIP, /randoxhealth\.com/i, /^randox\b/i, /^\d
 export const randox: Template = {
   id: 'randox',
   aliasVendor: 'randox',
-  // Real reports print the name only as "Randox Health" (the logo is an image).
-  detect: (t) => (/\brandox\b/i.test(t) && /results for your doctor/i.test(t) && /randoxhealth\.com/i.test(t) ? 20 : 0),
+  // The logo is an image. Older reports also print "Randox Health" in prose; newer ones (Dec 2026) only the
+  // randoxhealth.com footer, so the domain is the vendor signal.
+  detect: (t) => (/results for your doctor/i.test(t) && /randoxhealth\.com/i.test(t) ? 20 : 0),
   header: [
     { role: 'name', re: /^tests?$/i },
     { role: 'result', re: /^results?$/i },
