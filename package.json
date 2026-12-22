@@ -9,7 +9,7 @@
   "scripts": {
     "build:data": "tsx scripts/build-data.ts",
     "build": "pnpm build:data && pnpm --filter @labkit/web build",
-    "dev": "pnpm build:data && pnpm --filter @labkit/web build && pnpm --parallel --filter @labkit/web --filter @labkit/worker dev",
+    "dev": "pnpm build:data && pnpm --filter @labkit/web build --mode development && pnpm --parallel --filter @labkit/web --filter @labkit/worker dev",
     "test": "pnpm build:data && vitest run",
     "test:e2e": "pnpm build:data && pnpm --filter @labkit/web exec vite build --mode development && playwright test",
     "typecheck": "pnpm build:data && tsc -p packages/core && tsc -p packages/parsers && tsc -p apps/worker && tsc -p apps/web && tsc -p scripts",
